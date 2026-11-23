@@ -1,6 +1,10 @@
 {
   "schema": 1,
   "stable": null,
-  "candidate": null,
+  "candidate": {
+    "version": "v2026.11.23.4",
+    "archiveSha256": "42919adfbf4ef8f1e424050d7dd2558307d76b989981e728c13c0012aeb50cdd",
+    "status": "PENDING_VM_VALIDATION"
+  },
   "note": "Populated only after authorized verified publication."
 }
