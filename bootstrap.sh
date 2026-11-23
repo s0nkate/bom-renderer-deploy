@@ -258,6 +258,13 @@ def bootstrap_main():
     if args.takeover_existing:
         command.append("--takeover-existing")
     print("[07] Starting persistent setup/start/health transaction; no GitHub credentials inherited.",flush=True)
+    # Python source arrived on stdin via heredoc; restore the PuTTY terminal for the existing
+    # publisher-handover/backend-token prompts before replacing this credential-free process.
+    terminal=os.open("/dev/tty",os.O_RDONLY)
+    try:
+        os.dup2(terminal,0)
+    finally:
+        os.close(terminal)
     os.execv(sys.executable,command)
 
 
