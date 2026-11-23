@@ -196,9 +196,12 @@ def bootstrap_main():
     parser.add_argument("--root",default="/workspace/bom-renderer")
     parser.add_argument("--token-fd",type=int)
     parser.add_argument("--takeover-existing",action="store_true")
+    parser.add_argument("--renderer-id")
     args=parser.parse_args()
     if not re.fullmatch(r"/(?:workspace|opt|srv)/[A-Za-z0-9_-]+",args.root):
         raise DownloadError("Use a dedicated safe renderer installation root.")
+    if args.renderer_id is not None and args.renderer_id and not re.fullmatch(r"[A-Za-z0-9_-]{1,32}",args.renderer_id):
+        raise DownloadError("Invalid renderer ID.")
     if args.token_fd is not None:
         if not 3<=args.token_fd<=1024:
             raise DownloadError("Invalid credential pipe descriptor.")
@@ -255,6 +258,8 @@ def bootstrap_main():
         raise DownloadError("Unattested native FFI refused; Unity not started.")
     command=[sys.executable,str(stage/"Tools/BomRenderer/Deployment/deploy_download.py"),
              "--stage",str(stage),"--stable",args.root,"--version",args.version,"--boot"]
+    if args.renderer_id is not None:
+        command.extend(["--renderer-id",args.renderer_id])
     if args.takeover_existing:
         command.append("--takeover-existing")
     print("[07] Starting persistent setup/start/health transaction; no GitHub credentials inherited.",flush=True)

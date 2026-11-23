@@ -29,7 +29,8 @@ Asset redirects receive a newly constructed anonymous request. Authorization nev
 API origin; unexpected hosts or non-HTTPS redirects are refused. Signed redirect URLs are not logged.
 
 No GitHub CLI, Unity Editor, private source clone, manual ZIP upload or native compilation is required on the VPS.
-The first run securely prompts separately for the actual backend renderer credential and publisher handover.
+The first run securely prompts separately for the actual backend renderer credential and stable renderer ID.
+Only legacy mode without an ID requires the previous single publisher to be stopped and handover confirmed.
 Existing private runtime configuration is preserved on redeployment. GitHub credentials are not persisted.
 
 ## Runtime
@@ -59,6 +60,17 @@ sudo tail -F /workspace/bom-renderer/logs/Player.log
 
 The stable renderer path points to a versioned .releases directory. Private env, service state and persistent
 logs use .shared; hashed downloads use .downloads. Failed managed activation restores the prior release.
-Previous releases/configuration are not deleted. Stop the previous host before confirming publisher handover.
+Previous releases/configuration are not deleted. Different renderer IDs may publish concurrently.
+Stop the previous host before confirming handover in legacy mode, or before moving the same ID to another host.
 Actual NVIDIA rendering, NVENC encoder/backend, three negotiated RIDs and encoded dimensions/counters,
 audio and frontend decoded FPS still require validation on the target VPS.
+# Hot standby
+
+Use a different stable `--renderer-id gpu1` / `--renderer-id gpu2` on each VPS.
+IDs accept 1–32 ASCII letters, digits, `_`, `-`; empty retains legacy single-renderer behavior.
+Existing IDs are preserved on redeployment; conflicting IDs are rejected.
+Both renderers publish to the same room with different participant identities.
+BE controls YOU/OTHER; only YOU sends animation signals. No Unity-side election.
+Role, identity, and each video layer appear in `check-status.sh` output.
+Actual two-VPS promotion, media continuity and future-milestone emission remain PENDING_VM_VALIDATION.
+
