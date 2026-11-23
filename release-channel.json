@@ -2,8 +2,8 @@
   "schema": 1,
   "stable": null,
   "candidate": {
-    "version": "v2026.11.23.4",
-    "archiveSha256": "42919adfbf4ef8f1e424050d7dd2558307d76b989981e728c13c0012aeb50cdd",
+    "version": "v2026.11.23.5",
+    "archiveSha256": "34da81c16d040268b51e329efd8412548f4b97994f582ead62fb44776fcb3aac",
     "status": "PENDING_VM_VALIDATION"
   },
   "note": "Populated only after authorized verified publication."
