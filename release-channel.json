@@ -2,9 +2,18 @@
   "schema": 1,
   "stable": null,
   "candidate": {
-    "version": "v2026.11.23.6",
-    "archiveSha256": "55f70a8497725b4eee98f5b2069b56ee0d5a310223564895729350473399dea4",
+    "version": "v2026.12.04.1",
+    "archiveSha256": "18b3c01a78a8af551992580031b43ab3b1a3f4e25d4fdb3a1b50e322385f9b4c",
+    "runtimeVariant": "GPU",
     "status": "PENDING_VM_VALIDATION"
   },
-  "note": "Populated only after authorized verified publication."
+  "note": "Populated only after authorized verified publication.",
+  "candidates": {
+    "GPU": {
+      "version": "v2026.12.04.1",
+      "archiveSha256": "18b3c01a78a8af551992580031b43ab3b1a3f4e25d4fdb3a1b50e322385f9b4c",
+      "runtimeVariant": "GPU",
+      "status": "PENDING_VM_VALIDATION"
+    }
+  }
 }
