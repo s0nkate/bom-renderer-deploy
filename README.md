@@ -3,6 +3,8 @@
 This repository and its release assets must remain PRIVATE. It contains deployment entry files and compiled
 runtime releases; Unity/native implementation source and Unity Git history are not distributed here.
 
+Hướng dẫn deploy từng bản: [VPS có GPU NVIDIA](DEPLOY-GPU.md) và [VPS không GPU](DEPLOY-CPU.md).
+
 ## VPS token
 
 Create a fine-grained personal access token on GitHub with resource owner s0nkate:
@@ -35,20 +37,32 @@ Existing private runtime configuration is preserved on redeployment. GitHub cred
 
 ## Runtime
 
-Ubuntu22.04/24.04 x86_64 with a compatible provider-installed NVIDIA driver, graphics/display and NVENC access.
+Choose the release matching the host. Both use Ubuntu22.04/24.04 x86_64:
+
+- **GPU:** NVIDIA graphics and H.264 NVENC_REQUIRED. No silent OpenH264 fallback.
+- **CPU:** Mesa llvmpipe on authenticated Xvfb and explicit OpenH264 software encoding. No NVIDIA/CUDA required.
+
+Each private release has its own pinned archive checksum and one-command deployment handover.
+GPU and CPU releases are different packages; never mix their profile, root scripts or native FFI.
+Both target 1080p/720p/480p at 60 FPS and 6500/2500/1000 kbps under congestion control.
+CPU target FPS is not a throughput guarantee. Both variants remain PENDING_VM_VALIDATION until measured.
+
+GPU requires a compatible provider-installed NVIDIA driver, graphics/display and NVENC access.
 The installer does not install/replace NVIDIA drivers. It performs safe bounded APT locking, userspace dependency
 installation, NVIDIA/X11/XAUTHORITY/audio setup, FFI ABI2/session checks, supervision, startup and publisher health.
+CPU setup provisions Mesa/Xvfb and validates the prebuilt SOFTWARE FFI without NVENC session probes.
 Systemd is enabled for boot where available. Detached supervision survives SSH disconnect on containers;
 container reboot recovery still needs the provider's startup hook.
 
 H264 NVENC_REQUIRED; target1080p60/6500kbps,720p60/2500kbps,480p60/1000kbps under congestion control.
+The CPU release explicitly replaces NVENC_REQUIRED with SOFTWARE and hardware-rendering requirements with llvmpipe checks.
 Room bom-arena-live, identity unity-bom-arena-live, track battle-camera/audio battle-audio are preserved.
-No silent software, ABI1,360p or single-layer fallback. ABI/export checks and session probes are not actual
+No implicit software fallback in the GPU release, ABI1,360p or single-layer fallback. ABI/export checks and session probes are not actual
 WebRTC three-layer or frontend60FPS acceptance. Candidate releases remain PENDING_VM_VALIDATION.
 
-The unchanged v2026.11.23.4 ZIP uses the legacy manifest kind public-runtime to identify the compiled/prebuilt
-package policy. This label does not grant public GitHub access: repository privacy and API authentication are
-enforced independently before any download. All runtime bytes and the archive SHA256 are retained.
+The manifest kind public-runtime is a legacy label for the compiled/prebuilt package policy. It does not grant
+public GitHub access: repository privacy and API authentication are enforced independently before any download.
+Each new GPU/CPU release has its own archive, native FFI and SHA256; use the matching release guide.
 
 ## Operations and rollback
 
@@ -64,6 +78,9 @@ Previous releases/configuration are not deleted. Different renderer IDs may publ
 Stop the previous host before confirming handover in legacy mode, or before moving the same ID to another host.
 Actual NVIDIA rendering, NVENC encoder/backend, three negotiated RIDs and encoded dimensions/counters,
 audio and frontend decoded FPS still require validation on the target VPS.
+CPU acceptance instead requires llvmpipe rendering, OpenH264/EncoderBackendSoftware, hardwareEncoding=false,
+and all three negotiated RID dimensions with positive encoded/sent counters in the same stats batch.
+Never interpret CPU health as NVIDIA hardware validation. Both require browser decoded/rendered FPS measurements.
 # Hot standby
 
 Use a different stable `--renderer-id gpu1` / `--renderer-id gpu2` on each VPS.
@@ -73,4 +90,3 @@ Both renderers publish to the same room with different participant identities.
 BE controls YOU/OTHER; only YOU sends animation signals. No Unity-side election.
 Role, identity, and each video layer appear in `check-status.sh` output.
 Actual two-VPS promotion, media continuity and future-milestone emission remain PENDING_VM_VALIDATION.
-
