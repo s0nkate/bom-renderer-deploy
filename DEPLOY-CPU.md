@@ -29,7 +29,12 @@ Role YOU/OTHER do Backend quyết định, standby vẫn render và publish.
 ## Cài bằng một lệnh
 
 <!-- PINNED-COMMAND -->
-Lệnh có SHA256 được điền sau khi archive private được kiểm tra xong.
+
+```bash
+$( [ "$(id -u)" = 0 ] || printf sudo ) bash -c 'set +x; set +a; set -euo pipefail; umask 077; if ! command -v curl >/dev/null; then s=$SECONDS; while lslocks -n -o PATH | grep -Eq "^/var/(lib/dpkg/|lib/apt/lists/|cache/apt/archives/)"; do ((SECONDS-s<900)) || exit 1; sleep 2; done; [[ -z "$(dpkg --audit)" ]] || exit 1; apt-get -o DPkg::Lock::Timeout=900 update; p=$(apt-get -s install --no-install-recommends curl); ! grep -Eq "^(Inst|Remv|Conf) (nvidia-|libnvidia-|cuda-drivers|linux-(image|headers|modules|kvm|generic))" <<< "$p" || exit 1; apt-get -o DPkg::Lock::Timeout=900 install -y --no-install-recommends curl; fi; d=$(mktemp -d /tmp/bom-private.XXXXXXXX); trap '"'"'unset tok; rm -f -- "$d/bootstrap.sh"; rmdir -- "$d"'"'"' EXIT; IFS= read -r -s -p "GitHub fine-grained PAT (deploy repo only, Contents read): " tok </dev/tty; printf "\n" >/dev/tty; [[ "$tok" =~ ^github_pat_[A-Za-z0-9_]{20,501}$ ]] || exit 1; c=$(curl -q -fsS --proto "=https" --tlsv1.2 --header @/dev/fd/4 -o "$d/bootstrap.sh" -w "%{http_code}" "https://api.github.com/repos/s0nkate/bom-renderer-deploy/contents/bootstrap.sh?ref=3ae48971eeab25c7366b03f946a5e29c5455b120" 4< <(printf "Authorization: Bearer %s\nAccept: application/vnd.github.raw+json\nX-GitHub-Api-Version: 2026-03-10\n" "$tok")); [[ "$c" == 200 ]] || exit 1; printf "%s  %s\n" "05e1a8eeb22ba1487b0ab733f7a201ca45c901c5b58ea0a788177781c977383b" "$d/bootstrap.sh" | sha256sum -c -; exec 3< <(printf "%s" "$tok"); unset tok; bash "$d/bootstrap.sh" --token-fd 3 --repository "s0nkate/bom-renderer-deploy" --version "v2026.12.04.2" --archive-sha256 "75bacd8d15577add16f38db96ab5f772e4009296ee1300983f2180ef78a2ea6e" --root "/workspace/bom-renderer" --renderer-id cpu1; exec 3<&-'
+```
+
+Archive SHA256: 75bacd8d15577add16f38db96ab5f772e4009296ee1300983f2180ef78a2ea6e.
 <!-- /PINNED-COMMAND -->
 
 Lệnh pin bootstrap commit/SHA256 và release archive SHA256; tải qua authenticated GitHub REST API.
