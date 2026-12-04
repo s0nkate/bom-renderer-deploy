@@ -3,7 +3,8 @@
 This repository and its release assets must remain PRIVATE. It contains deployment entry files and compiled
 runtime releases; Unity/native implementation source and Unity Git history are not distributed here.
 
-Hướng dẫn deploy từng bản: [VPS có GPU NVIDIA](DEPLOY-GPU.md) và [VPS không GPU](DEPLOY-CPU.md).
+Use the new [single AUTO package and deployment guide](DEPLOY-AUTO.md) for NVIDIA and CPU-only VPS hosts.
+Earlier explicit [GPU](DEPLOY-GPU.md) / [CPU](DEPLOY-CPU.md) candidates remain available for rollback.
 
 ## VPS token
 
@@ -37,14 +38,16 @@ Existing private runtime configuration is preserved on redeployment. GitHub cred
 
 ## Runtime
 
-Choose the release matching the host. Both use Ubuntu22.04/24.04 x86_64:
+The AUTO package supports Ubuntu22.04/24.04 x86_64 and selects the device during setup:
 
 - **GPU:** NVIDIA graphics and H.264 NVENC_REQUIRED. No silent OpenH264 fallback.
 - **CPU:** Mesa llvmpipe on authenticated Xvfb and explicit OpenH264 software encoding. No NVIDIA/CUDA required.
 
-Each private release has its own pinned archive checksum and one-command deployment handover.
-GPU and CPU releases are different packages; never mix their profile, root scripts or native FFI.
-Both target 1080p/720p/480p at 60 FPS and 6500/2500/1000 kbps under congestion control.
+One Unity graphical Player and one dual-mode prebuilt FFI serve both modes. Set BOM_RENDERER_DEVICE=AUTO.
+Exposed NVIDIA with a broken driver/GL/NVENC fails visibly; no silent CPU downgrade.
+The selected GPU/CPU mode is persisted and validated on restart, never switched during a match/reconnect.
+Re-run setup while stopped when moving the same package to a different type of host.
+Targets are 1080p/720p/480p at 60 FPS and 6500/2500/1000 kbps under congestion control.
 CPU target FPS is not a throughput guarantee. Both variants remain PENDING_VM_VALIDATION until measured.
 
 GPU requires a compatible provider-installed NVIDIA driver, graphics/display and NVENC access.
