@@ -26,6 +26,12 @@
       "archiveSha256": "3a2814e4687244741fc150f21b1ff34f235c53daac17eaefbb0c8fc21e4418fb",
       "runtimeVariant": "AUTO",
       "status": "PENDING_VM_VALIDATION"
+    },
+    "WINDOWS": {
+      "version": "v2026.12.12.1",
+      "archiveSha256": "41a3ff46c42753954fc0b193a1966fa87faf52d1175dea55eccfda7c4bc7ed5c",
+      "runtimeVariant": "WINDOWS",
+      "status": "PENDING_WINDOWS_RUNTIME_VALIDATION"
     }
   }
 }
