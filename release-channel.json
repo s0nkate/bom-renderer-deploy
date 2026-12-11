@@ -2,8 +2,8 @@
   "schema": 1,
   "stable": null,
   "candidate": {
-    "version": "v2026.12.07.1",
-    "archiveSha256": "49fbb42fad7c1a9e23c5b48228ff558943078e4bd5649c88c9f00d2c933668f4",
+    "version": "v2026.12.12.1",
+    "archiveSha256": "3a2814e4687244741fc150f21b1ff34f235c53daac17eaefbb0c8fc21e4418fb",
     "runtimeVariant": "AUTO",
     "status": "PENDING_VM_VALIDATION"
   },
@@ -22,8 +22,8 @@
       "status": "PENDING_VM_VALIDATION"
     },
     "AUTO": {
-      "version": "v2026.12.07.1",
-      "archiveSha256": "49fbb42fad7c1a9e23c5b48228ff558943078e4bd5649c88c9f00d2c933668f4",
+      "version": "v2026.12.12.1",
+      "archiveSha256": "3a2814e4687244741fc150f21b1ff34f235c53daac17eaefbb0c8fc21e4418fb",
       "runtimeVariant": "AUTO",
       "status": "PENDING_VM_VALIDATION"
     }
